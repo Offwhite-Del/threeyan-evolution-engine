@@ -86,7 +86,7 @@ class BoundaryTests(unittest.TestCase):
     def test_repository_declares_cloud_python_310_compatibility(self):
         readme = (REPOSITORY / "README.md").read_text(encoding="utf-8")
         operations = (REPOSITORY / "docs" / "industrial_v50" / "OPERATIONS.md").read_text(encoding="utf-8")
-        self.assertIn("Python 3.10 或更高版本", readme)
+        self.assertIn("Python 3.10 or newer", readme)
         self.assertIn("Python 3.10-or-newer", operations)
 
 

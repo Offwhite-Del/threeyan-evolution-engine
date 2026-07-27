@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "self_reviewed_pending_external_review",
+  "package_contains_customer_or_private_field_data": false,
+  "non_endorsement": "SWE-bench, marshmallow, and the referenced tool vendors do not endorse ThreeYan or this research proposal.",
+  "entries": [
+    {
+      "id": "legacy-output-shape-audit-2026-07-27",
+      "source_kind": "private_legacy_host_aggregate",
+      "public_source_url": null,
+      "redistributed_fields": [
+        "aggregate counts",
+        "normalization method",
+        "normalized structure hashes",
+        "file-size statistics"
+      ],
+      "raw_source_redistributed": false,
+      "contains_private_path": false,
+      "contains_secret": false,
+      "contains_personal_data": false,
+      "contains_gold_patch": false,
+      "contains_test_patch": false,
+      "redaction_method": "Only aggregate statistics and structure hashes are published; the root path and raw legacy text are omitted.",
+      "reviewer": null,
+      "limitations": "The public package cannot independently reconstruct the private corpus."
+    },
+    {
+      "id": "marshmallow-public-preflight-2026-07-27",
+      "source_kind": "public_oss_and_public_dataset_metadata",
+      "public_source_url": "https://github.com/marshmallow-code/marshmallow/issues/1357",
+      "dataset_url": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite",
+      "redistributed_fields": [
+        "public identifiers",
+        "commit and tree hashes",
+        "source-file hashes",
+        "locally observed exit-code contract"
+      ],
+      "raw_source_redistributed": false,
+      "license_or_terms_checked": "Link-only metadata and locally computed hashes are published; no upstream source or dataset row is vendored.",
+      "contains_private_path": false,
+      "contains_secret": false,
+      "contains_personal_data": false,
+      "contains_gold_patch": false,
+      "contains_test_patch": false,
+      "redaction_method": "Gold patch, test patch, hints, checkout, and dataset row are excluded.",
+      "reviewer": null,
+      "limitations": "This public example is contaminated for future blind product-gain measurement because its identity and fix are disclosed."
+    }
+  ]
+}

@@ -51,11 +51,12 @@ The current ecosystem already covers most downstream execution and analysis:
 
 | Category | Existing capability | Evidence-to-Eval boundary |
 |---|---|---|
+| [`pytest`](https://docs.pytest.org/) | Direct, executable regression tests with fixtures, assertions, and CI integration | If a maintainer can write the reproducer and Oracle in under 30 minutes, use pytest directly. |
 | [Promptfoo](https://www.promptfoo.dev/docs/intro/) | Local LLM evaluation, red-team generation, assertions, CI | Export cases to it; do not rebuild its runner or red-team catalog. |
-| [LangSmith](https://docs.langchain.com/langsmith/evaluate-llm-application) | Versioned datasets, evaluators, experiments, traces, comparisons | Produce evidence-backed dataset items and deterministic evaluators upstream. |
-| [Langfuse](https://langfuse.com/docs/evaluation/core-concepts) | Trace observability, datasets, offline/online evaluation, human annotation | Convert selected failures into portable regression assets; optionally import/export traces. |
-| [Braintrust](https://www.braintrust.dev/docs/evaluate) | Versioned datasets, immutable experiments, production feedback, CI | Provide higher-confidence source lineage and pre/post-fix validation before execution. |
-| [OpenAI Evals](https://github.com/openai/evals) | Evaluation framework and benchmark registry | Export private or public eval data and custom deterministic graders. |
+| [LangSmith](https://docs.langchain.com/langsmith/evaluate-llm-application) | Versioned datasets, evaluators, experiments, traces, comparisons, and trace-to-dataset workflows | Test whether stricter reproduction, environment binding, and blind/Oracle separation add enough value upstream. |
+| [Langfuse](https://langfuse.com/docs/evaluation/core-concepts) | Trace observability, datasets, offline/online evaluation, human annotation, and production feedback | Test whether portable pre-fix/post-fix/near-miss contracts add value beyond its existing trace-to-dataset flow. |
+| [Braintrust](https://www.braintrust.dev/docs/evaluate) | Versioned datasets, experiments, production feedback, scorers, and CI | Test stricter source lineage and reproduction gates; do not claim it lacks trace-to-dataset workflows. |
+| [OpenAI Evals](https://github.com/openai/evals) | Evaluation framework and benchmark registry | Support local/private export or integration; public contribution is a separate upstream process. |
 | [SWE-bench](https://github.com/SWE-bench/SWE-bench) | Curated real GitHub issues, reproducible containers, patch evaluation | Learn from its task construction; target a smaller workflow for a maintainer's own failures. |
 | [GitHub Actions](https://docs.github.com/en/actions/get-started/continuous-integration) | Executes tests on commits and pull requests | Supply the regression test and its provenance; GitHub remains the execution gate. |
 
@@ -80,6 +81,21 @@ hypothesis is:
 If users must manually provide the root cause, Oracle, reproducer, negative
 controls, and evaluator before the tool can work, the product is only ceremony
 around writing a test.
+
+## When not to use this product
+
+Use an existing test or evaluation platform directly when:
+
+- a plain `pytest` reproducer and assertion can be written in under 30 minutes;
+- there is no hidden Oracle, patch-leakage, or reviewer-independence risk;
+- the case does not require a frozen external repository and environment;
+- the existing platform already preserves the necessary trace, source, and
+  human judgment.
+
+The proposed wedge is therefore narrow: reproducible source lineage,
+environment binding, blind/Oracle separation, pre-fix/post-fix/near-miss
+verification, and a portable test contract. Whether that wedge saves enough
+work remains an experiment, not a product fact.
 
 ## Non-goals
 

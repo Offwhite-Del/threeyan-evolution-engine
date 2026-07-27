@@ -16,6 +16,17 @@ of user value.
   the surviving repositories.
 - **Inference** — the narrowest explanation supported by the evidence.
 
+## Reviewed scope
+
+The source-history audit covered the surviving commit range
+`46a9a40..c2417c3` and reviewed representative version manifests,
+architecture notes, engine entry points, checkpoint/audit code, knowledge and
+skill trees, benchmark reports, V50 design/implementation, and cutover
+receipts. Public aggregate evidence is listed in
+[`evidence/PUBLIC-EVIDENCE-MANIFEST.json`](evidence/PUBLIC-EVIDENCE-MANIFEST.json).
+This scope can support a reconstruction of the surviving history; it cannot
+prove that every intermediate machine state or deleted artifact was recovered.
+
 ## Why the project started
 
 The [original public repository](https://github.com/sanyan-project/evolution-engine)
@@ -35,6 +46,8 @@ The most defensible original goal is therefore:
 > error is less likely to recur.
 
 ## Reconstructed timeline
+
+The final column is retrospective **Inference**, not a contemporaneous fact.
 
 The source repository contains 245 commits and multiple Git roots created by
 machine and repository migrations. It has no release tags. Commit order is
@@ -61,7 +74,8 @@ Read-only inspection found that the legacy runtime was intentionally stopped on
 2026-07-12. Its legacy scheduling entries were removed, and no V49/V50 engine
 process, service, or container was running at the time of the audit.
 
-The final legacy receipt recorded approximately:
+The final legacy receipt reported approximately the following values. They were
+not independently recounted as a complete corpus during this audit:
 
 - generation `G120421`;
 - 15.6 GB of output data;

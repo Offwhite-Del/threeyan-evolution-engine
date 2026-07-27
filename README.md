@@ -12,6 +12,12 @@
 
 **Seal evidence. Generate bounded candidates. Require human review.**
 
+| Status | Scope |
+|---|---|
+| **Implemented** | `industrial_v50`: deterministic, review-gated candidate generation |
+| **Proposed only** | General Evidence-to-Eval compiler, CLI, and adapters |
+| **Experiment not run** | Product-gain A/B, external adoption, and generated-asset CI integration |
+
 ThreeYan Evolution Engine V50 is a small deterministic reference implementation
 for turning one sealed, evidence-supported industrial case into reviewable
 hypotheses, observation-only validation plans, red-team findings, missing-
@@ -31,7 +37,7 @@ labelled as candidates and require human review.
 | `scripts/validate_public_package.py` | Fails if private markers, unsafe paths, unexpected files, or malformed examples enter the public package |
 
 Runtime code uses only the Python standard library. Development and validation
-require **Python 3.10 或更高版本** (Python 3.10 or newer).
+require **Python 3.10 or newer**.
 The public candidate contains no provider adapter, API client, network call, or
 automatic knowledge-promotion path.
 
@@ -44,8 +50,9 @@ executable, human-reviewed regression asset for an existing CI or evaluation
 system.
 
 This direction is not implemented by the current V50 package and does not
-restart the retired autonomous runtime. Read the evidence and stop lines before
-interpreting it as a roadmap:
+restart the retired autonomous runtime. It is a falsifiable research proposal,
+not a committed roadmap. Read the evidence and stop lines before interpreting
+it as future product scope:
 
 - [Project lineage](docs/HISTORY.md)
 - [Legacy asset audit](docs/LEGACY-AUDIT.md)
@@ -95,12 +102,13 @@ A successful manifest reports `COMPLETED`, no more than six fixtures,
 
 ## Verification evidence
 
-The current public commit was manually verified on Python 3.10 and 3.11: all
-75 tests passed, the public-package validator passed, and the shipped synthetic
-case completed a deterministic run with two accepted fixtures, zero rejected
-fixtures, zero duplicates, zero model calls, and zero estimated cost.
-[GitHub CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml)
-independently passed on Python 3.10 and 3.11.
+The local release candidate was verified on Python 3.10 and 3.11: all 75 tests
+passed, the public-package validator passed, and the shipped synthetic case
+completed a deterministic run with two accepted fixtures, zero rejected
+fixtures, zero duplicates, zero model calls, and zero estimated cost. Treat the
+[GitHub CI status](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml)
+for the exact uploaded commit as the independent remote result; the default-
+branch badge may still describe an older commit while a review branch is new.
 
 ## Safety model
 
@@ -122,6 +130,10 @@ This repository is a public extraction from a larger private research codebase.
 Only the bounded V50 core and synthetic material are included. Passing tests
 shows that the published contracts behave as implemented; it does not prove
 field correctness, production readiness, or diagnostic accuracy.
+
+See the [public evidence manifest](docs/evidence/PUBLIC-EVIDENCE-MANIFEST.json)
+for the privacy, redistribution, and provenance boundary of the research
+receipts.
 
 ## Contributing and security
 

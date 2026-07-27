@@ -3,6 +3,9 @@
 > Status: proposed general track. This is not yet implemented by the public
 > package.
 
+The object names, file names, and commands below are non-normative design
+sketches until schemas, tests, and a public implementation define them.
+
 ## Design principles
 
 - local CLI, explicitly invoked;
@@ -33,10 +36,15 @@ RegressionAsset
   ├── evaluator/
   ├── evidence/
   ├── environment.lock
-  ├── lineage.json
-  ├── review.jsonl
-  └── results/
+  └── lineage.json
+
+ReviewRecord ──references──> RegressionAsset hash
+RunResult ─────references──> RegressionAsset hash
 ```
+
+`RegressionAsset` is immutable. Review and run records are append-only objects
+stored outside it and bound to its hash; otherwise adding a review or result
+would change the asset hash it is supposed to reference.
 
 ## Pipeline
 
@@ -101,11 +109,15 @@ Compile the evidence into:
 - explicit unsupported claims and unresolved evidence;
 - lineage binding the asset to its source.
 
+The hidden verification contract also binds exact `pre_fix_ref`,
+`post_fix_ref`, and `negative_control_ref` values. These references never enter
+the solver-visible task.
+
 Candidate generation must be bounded. A candidate never promotes itself.
 
 ### 5. Validate hard gates
 
-Required gates:
+Required first-canary gates:
 
 - schema validity;
 - source and hash completeness;
@@ -116,8 +128,7 @@ Required gates:
 - evaluator executability;
 - pre-fix failure and post-fix success;
 - unrelated-change negative control;
-- duplicate and structural-template detection;
-- deterministic behavior, or an explicit probabilistic protocol;
+- deterministic behavior;
 - complete named review coverage.
 
 Any hard-gate failure stops promotion. The system must not weaken a gate and
@@ -138,12 +149,9 @@ correctness still requires source evidence and executable behavior.
 
 ### 7. Export
 
-The first version should export only small, portable targets:
+The first canary should export one small, portable target:
 
 - `pytest` test or fixture;
-- shell command with exit-code contract;
-- JSONL task/evaluator record;
-- generic input/output/evaluator bundle.
 
 It should not host a dashboard or replace existing eval platforms.
 
@@ -161,24 +169,35 @@ Comparison freezes:
 Single-run token, latency, or success differences are recorded but do not prove
 improvement.
 
-## Proposed CLI
+## Proposed first-canary CLI
 
 ```text
-evidence-eval capture
-evidence-eval validate
-evidence-eval reproduce
 evidence-eval build
-evidence-eval review
-evidence-eval export
-evidence-eval compare
+evidence-eval verify
 ```
+
+`build` accepts a manually assembled `FailureBundle`; `verify` runs the same
+evaluator on the frozen pre-fix, post-fix, and near-miss references and emits a
+hash-bound `RunResult`. External human review remains a required receipt, not a
+CLI-generated claim.
 
 Every command is explicit and bounded. There is no `daemon`, `watch`,
 `self-improve`, or `promote --auto` command.
 
+## Deferred until after the first canary
+
+- automatic trace or issue capture;
+- a separate reproduce or compare command;
+- adapters and generic JSONL export;
+- duplicate/template detectors beyond exact checks;
+- probabilistic protocols and unresolved-failure corpora;
+- hosted review, result ledger, dashboard, or custom CI runner.
+
 ## Delivery phases
 
-1. **Canary compiler** — one Python OSS bug, manual review, pytest export.
+1. **Canary compiler** — manually supplied FailureBundle, immutable asset,
+   pytest export, external human review, and the same evaluator on pre-fix,
+   post-fix, and near-miss references.
 2. **Ten-case pilot** — multiple repositories, manual baseline, time and error
    measurements.
 3. **Adapter boundary** — optional import/export for existing eval tools.

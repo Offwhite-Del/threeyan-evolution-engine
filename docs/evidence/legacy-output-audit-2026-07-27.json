@@ -3,6 +3,11 @@
   "status": "completed_read_only",
   "source_class": "retired_legacy_host_aggregate",
   "raw_files_in_public_package": false,
+  "implementation": {
+    "path": "scripts/audit_legacy_output_shapes.py",
+    "sha256": "583ee6efc6d9e3d04b93b6e415562f89b7a7b49a963029767c0b94ef6ba5e798",
+    "command_template": "python scripts/audit_legacy_output_shapes.py <legacy-output-root> --sample-size 10000"
+  },
   "population": {
     "path_pattern": "o_*.md",
     "files": 178922
@@ -28,17 +33,46 @@
     "normalized_sha256_variants": 46,
     "exact_duplicate_share": 0.0,
     "normalized_duplicate_share": 0.9954,
+    "normalized_duplicate_share_formula": "1 - normalized_sha256_variants / readable_sample_files",
     "size_bytes": {
       "min": 174,
       "median": 428,
       "p95": 528,
       "max": 534
-    }
+    },
+    "top_normalized_variants": [
+      {
+        "normalized_sha256": "f77aab4dc6a8a71867175857afb0f41cd76e7b06239656ea775e9cd825f711ac",
+        "count": 1313,
+        "sample_share": 0.1313
+      },
+      {
+        "normalized_sha256": "886b3f2e8aebe1006e2c8bd04f18126f6c7de5b0ebc9d8b8cd0d16364f0f6a41",
+        "count": 1176,
+        "sample_share": 0.1176
+      },
+      {
+        "normalized_sha256": "62893f6b6ac5bdab540ecd2568844d02d38b3de748eb039a592a93a249e89323",
+        "count": 774,
+        "sample_share": 0.0774
+      },
+      {
+        "normalized_sha256": "d0933715a88054611267163864b5d466e327351ce4276f1471aa1d1de28f5517",
+        "count": 772,
+        "sample_share": 0.0772
+      },
+      {
+        "normalized_sha256": "05155f395d43f4994a19b6ef17edcf8b4ce686af3c81fdb0c8b074b68ea96056",
+        "count": 684,
+        "sample_share": 0.0684
+      }
+    ]
   },
   "interpretation": "The sample shows strong structural redundancy after numeric and timestamp normalization.",
   "limitations": [
     "The sample is deterministic but is not a full semantic review of every file.",
     "Structural duplication does not prove that every legacy artifact is useless.",
+    "The duplicate-share formula is a normalized-structure compression statistic, not a percentage of semantically duplicated or valueless content.",
     "The aggregate is not authorization to delete the cold archive."
   ]
 }

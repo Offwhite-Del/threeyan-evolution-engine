@@ -14,3 +14,7 @@ and a public
 No third-party source code, test patch, dataset row, or repository checkout is
 vendored in this package; only hashes, identifiers, aggregate results, and a
 reproduction description are recorded.
+
+The public package contains no customer records or private field data. The
+referenced upstream projects, dataset authors, and evaluation-tool vendors do
+not endorse, sponsor, or certify ThreeYan or its research proposal.

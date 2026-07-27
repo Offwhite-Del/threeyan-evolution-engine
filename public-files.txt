@@ -18,6 +18,7 @@ docs/LEGACY-AUDIT.md
 docs/PRODUCT.md
 docs/evidence/canary-preflight-2026-07-27.json
 docs/evidence/legacy-output-audit-2026-07-27.json
+docs/evidence/PUBLIC-EVIDENCE-MANIFEST.json
 docs/industrial_v50/OPERATIONS.md
 docs/industrial_v50/REVIEW_GUIDE.md
 docs/assets/repository-cover.jpg
@@ -34,6 +35,8 @@ industrial_v50/runner.py
 public-files.txt
 pyproject.toml
 scripts/validate_public_package.py
+scripts/audit_legacy_output_shapes.py
+scripts/verify_marshmallow_preflight.py
 tests/industrial_v50/__init__.py
 tests/industrial_v50/case_factory.py
 tests/industrial_v50/test_boundaries.py

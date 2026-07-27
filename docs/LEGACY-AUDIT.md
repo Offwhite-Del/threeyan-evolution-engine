@@ -8,6 +8,19 @@ developer-facing product?
 The retired cloud corpus contains 178,922 files named `o_*.md`. A deterministic
 evenly spaced sample of 10,000 files was read without modifying the host.
 
+The published audit implementation is
+[`scripts/audit_legacy_output_shapes.py`](../scripts/audit_legacy_output_shapes.py)
+(SHA-256 `583ee6efc6d9e3d04b93b6e415562f89b7a7b49a963029767c0b94ef6ba5e798`).
+Run it against an authorized legacy-output root with:
+
+```bash
+python scripts/audit_legacy_output_shapes.py <legacy-output-root> --sample-size 10000
+```
+
+The script recursively lists matching paths, sorts them lexicographically, and
+selects index `round(i * (population - 1) / (sample - 1))` for each sample
+position. The private root and raw text are never printed.
+
 Normalization lowercased text, replaced timestamps, long hexadecimal values,
 and numeric literals with placeholders, then collapsed whitespace. This is a
 structural-duplication test, not a semantic-quality judge.
@@ -27,6 +40,21 @@ The machine-readable aggregate is preserved in
 | 95th percentile | 528 bytes |
 | Maximum | 534 bytes |
 
+The five most frequent normalized structures covered:
+
+| Normalized SHA-256 | Files | Sample share |
+|---|---:|---:|
+| `f77aab4dc6a8a71867175857afb0f41cd76e7b06239656ea775e9cd825f711ac` | 1,313 | 13.13% |
+| `886b3f2e8aebe1006e2c8bd04f18126f6c7de5b0ebc9d8b8cd0d16364f0f6a41` | 1,176 | 11.76% |
+| `62893f6b6ac5bdab540ecd2568844d02d38b3de748eb039a592a93a249e89323` | 774 | 7.74% |
+| `d0933715a88054611267163864b5d466e327351ce4276f1471aa1d1de28f5517` | 772 | 7.72% |
+| `05155f395d43f4994a19b6ef17edcf8b4ce686af3c81fdb0c8b074b68ea96056` | 684 | 6.84% |
+
+The reported 99.54% is `1 - 46 / 10,000`: the share that would be removed if
+one representative of each normalized structure were retained. It is not a
+claim that 99.54% of the text is semantically identical, valueless, or safe to
+delete.
+
 Most sampled files followed the same shape: engine identifier, numeric
 parameters, an internal fitness score, voice/niche labels, and short generated
 knowledge lines. The sample strongly supports structural redundancy. It does
@@ -36,7 +64,8 @@ the cold archive.
 ## Knowledge-tree audit
 
 The surviving active knowledge-tree Markdown files contain 4,569 lines, plus a
-2,398-line archive. Their strongest sections cover:
+2,398-line archive. As an audit inference, the most reusable-looking sections
+in the reviewed files cover:
 
 - reproducibility, checkpoints, and rollback;
 - sandbox and reviewer boundaries;
@@ -63,8 +92,11 @@ restored as a default dependency.
 
 The original source history includes a collection of manually authored skill
 documents and scripts that write two persona skills to fixed Windows paths.
-There is no evidence that the cloud engine autonomously discovered, validated,
-and promoted a durable skill tree from external task outcomes.
+No mechanism that autonomously discovered, validated, and promoted a durable
+skill tree from external task outcomes was found in the reviewed source commit
+range `46a9a40..c2417c3` or in `create_skills.py`, `update_skills.py`, and the
+`skills/` tree. This is a bounded audit finding, not proof that no such mechanism
+ever existed outside the surviving material.
 
 Useful inheritance:
 

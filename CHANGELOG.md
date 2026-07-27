@@ -10,3 +10,7 @@
 - Documented the V2–V50 lineage, legacy-asset audit, Evidence-to-Eval product
   hypothesis, proposed general architecture, and first external OSS canary
   preflight without claiming product gain.
+- Hardened that research boundary after fresh-context Chat review: added explicit
+  implementation status, reproducible audit scripts and public evidence
+  manifest, disclosed public-canary blindness contamination, corrected the
+  immutable asset model, and reduced the first proposed compiler slice.

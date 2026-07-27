@@ -1,6 +1,15 @@
 {
   "audit_date": "2026-07-27",
-  "status": "candidate_reproduction_passed_product_gain_unproven",
+  "status": "public_methodology_example_reproduction_passed_product_gain_unproven",
+  "eligible_for_future_blind_product_gain_experiment": false,
+  "blindness_limitation": "The public report discloses the repository, issue, fix commit, failure mode, and evaluator.",
+  "verification": {
+    "script": "scripts/verify_marshmallow_preflight.py",
+    "script_sha256": "a2daac4138bd26be289cf161ad04aaa270acbe35727a7259d0bf093fe1792730",
+    "same_evaluator_used_pre_and_post": true,
+    "fix_is_direct_child_of_base": true,
+    "stderr_empty_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
   "dataset": {
     "repository": "princeton-nlp/SWE-bench_Lite",
     "config": "default",
@@ -20,16 +29,25 @@
     "fixed_fields_sha256": "7b47fcc5d17fb08f2e7c4179789d49c20edbee926ffe040fba7bff877b46ca88"
   },
   "runtime": {
-    "python": "3.11"
+    "python": "3.11.15",
+    "os": "macOS 26.5.2",
+    "kernel": "Darwin 25.5.0",
+    "architecture": "arm64"
   },
   "pre_fix": {
     "expected_failure": true,
     "exit_code": 23,
     "exception_type": "AttributeError",
-    "message": "'List' object has no attribute 'opts'"
+    "message": "'Tuple' object has no attribute 'opts'",
+    "stdout": "pre-fix failure reproduced: 'Tuple' object has no attribute 'opts'",
+    "stdout_sha256": "cc4b782eaaa792443a7bd25eed3926b6a1e22a9ff2ca3088963dbea88752e507",
+    "stderr_empty": true
   },
   "post_fix": {
     "exit_code": 0,
+    "stdout": "post-fix behavior verified",
+    "stdout_sha256": "800da7f5ef385755f6c46f7ddad6b39bcca9625b0910c881cfb97033cb92b2cf",
+    "stderr_empty": true,
     "list_nested_datetime_inherits_iso8601": true,
     "tuple_nested_datetime_inherits_iso8601": true
   },
@@ -37,6 +55,7 @@
     "The proposed compiler reduces authoring time.",
     "The proposed compiler improves semantic correctness.",
     "The workflow generalizes to other repositories.",
-    "An external maintainer will accept the exported asset."
+    "An external maintainer will accept the exported asset.",
+    "This disclosed case is suitable for a blind product-gain comparison."
   ]
 }

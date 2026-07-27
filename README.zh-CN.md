@@ -12,6 +12,12 @@
 
 **密封证据，生成有边界的候选材料，并把最终决定留给人。**
 
+| 状态 | 范围 |
+|---|---|
+| **已实现** | `industrial_v50`：确定性、需人工审阅的候选生成 |
+| **仅提案** | 通用 Evidence-to-Eval 编译器、CLI 与适配器 |
+| **实验尚未运行** | 产品增益 A/B、外部采用、生成资产接入真实 CI |
+
 三衍进化引擎 V50 是一个小型、确定性的参考实现：它把一份已经密封且有证据支持的工业案例，转换成待审阅的假设、只观察不操作的验证计划、红队检查、缺失证据清单，以及最多六个只改变单一变量的合成测试样本。
 
 它不是自动控制系统、现场诊断权威，也不会把生成内容自动写入知识库。所有生成物都明确标记为候选材料，必须由人审阅。
@@ -23,7 +29,7 @@
 | `industrial_v50/` | 严格数据模型、硬门、确定性生成器、运行器、审阅流程与命令行 |
 | `examples/industrial_v50/` | 完全合成且已密封的演示输入，不含客户或现场数据 |
 | `tests/industrial_v50/` | 安全、存储、答案泄漏、审阅、确定性和公开边界测试 |
-| `scripts/validate_public_package.py` | 检查私有标记、危险路径、意外文件和示例格式 |
+| `scripts/validate_public_package.py` | 发现私有标记、危险路径、意外文件或错误示例时失败关闭 |
 
 运行时代码只使用 Python 标准库。开发和验证需要 **Python 3.10 或更高版本**。
 公开候选不包含 Provider 适配器、API 客户端、网络调用或自动知识晋级路径。
@@ -32,7 +38,7 @@
 
 旧项目确实运行了很多代，但代数和内部适应度没有证明开发者价值。当前提出的通用方向是 **Evidence-to-Eval（证据到评测）**：把一次真实、可复现的 AI/Agent 失败，转换成可供现有 CI 或评测系统执行的盲测回归资产，并保留证据来源与人工审阅。
 
-这个方向尚未由当前 V50 包实现，也不会恢复已经退役的自治循环。进一步判断前请先阅读证据和停止线：
+这个方向尚未由当前 V50 包实现，也不会恢复已经退役的自治循环。它是一项可证伪的研究提案，不是承诺路线图。进一步判断前请先阅读证据和停止线：
 
 - [项目血缘](docs/HISTORY.md)
 - [旧资产审计](docs/LEGACY-AUDIT.md)
@@ -80,7 +86,7 @@ python -m industrial_v50.cli run \
 
 ## 验证证据
 
-当前公开提交已在 Python 3.10 和 3.11 上完成手动验证：75 项测试全部通过，公开边界检查通过，仓库自带的合成案例完成了一次确定性运行，得到 2 个已接受 fixture、0 个拒绝、0 个重复、0 次模型调用和 0 预估费用。[GitHub CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml) 也已在 Python 3.10 和 3.11 上独立通过。
+本地 release candidate 已在 Python 3.10 和 3.11 上完成验证：75 项测试全部通过，公开边界检查通过，仓库自带的合成案例完成了一次确定性运行，得到 2 个已接受 fixture、0 个拒绝、0 个重复、0 次模型调用和 0 预估费用。独立远程结果应以准确上传提交对应的 [GitHub CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml) 为准；新审查分支刚上传时，默认分支 badge 可能仍代表旧提交。
 
 ## 安全边界
 
@@ -96,5 +102,7 @@ python -m industrial_v50.cli run \
 ## 状态与限制
 
 本仓库是从更大的私有研究代码库中抽取出的公开候选包，只包含有边界的 V50 核心和合成材料。测试通过只能证明公开合同按当前实现工作，不能证明现场正确、生产就绪或诊断准确。
+
+研究回执的隐私、再分发和证据来源边界见[公开证据清单](docs/evidence/PUBLIC-EVIDENCE-MANIFEST.json)。
 
 贡献前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)；敏感问题请按 [SECURITY.md](SECURITY.md) 报告。项目使用 [MIT License](LICENSE)。
