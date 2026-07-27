@@ -1,6 +1,6 @@
 # `industrial_v50` package
 
-This package contains the deterministic core of ThreeYan Evolution Engine V50.
+This package contains the deterministic core of CaseSeed V50.
 It validates a sealed industrial case, generates a bounded candidate pack and
 synthetic fixtures, and stores review artifacts separately from engine output.
 

@@ -1,8 +1,8 @@
-# 三衍进化引擎
+# CaseSeed
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-[![CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml)
+[![CI](https://github.com/Offwhite-Del/case-seed/actions/workflows/ci.yml/badge.svg)](https://github.com/Offwhite-Del/case-seed/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![MIT License](https://img.shields.io/badge/License-MIT-D6A24A.svg)](LICENSE)
 
@@ -12,7 +12,7 @@
 
 **密封证据，生成有边界的候选材料，并把最终决定留给人。**
 
-三衍进化引擎 V50 是一个小型、确定性的参考实现：它把一份已经密封且有证据支持的工业案例，转换成待审阅的假设、只观察不操作的验证计划、红队检查、缺失证据清单，以及最多六个只改变单一变量的合成测试样本。
+CaseSeed V50 是一个确定性的参考实现：输入一份已经密封且有证据支持的工业案例，输出待审阅的假设、只观察不操作的验证计划、红队检查、缺失证据清单，以及最多六个只改变单一变量的合成回归样本。
 
 它不是自动控制系统、现场诊断权威，也不会把生成内容自动写入知识库。所有生成物都明确标记为候选材料，必须由人审阅。
 
@@ -68,7 +68,7 @@ python -m industrial_v50.cli run \
 
 ## 验证证据
 
-当前公开提交已在 Python 3.10 和 3.11 上完成手动验证：75 项测试全部通过，公开边界检查通过，仓库自带的合成案例完成了一次确定性运行，得到 2 个已接受 fixture、0 个拒绝、0 个重复、0 次模型调用和 0 预估费用。[GitHub CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml) 也已在 Python 3.10 和 3.11 上独立通过。
+当前公开提交已在 Python 3.10 和 3.11 上完成手动验证：75 项测试全部通过，公开边界检查通过，仓库自带的合成案例完成了一次确定性运行，得到 2 个已接受 fixture、0 个拒绝、0 个重复、0 次模型调用和 0 预估费用。[GitHub CI](https://github.com/Offwhite-Del/case-seed/actions/workflows/ci.yml) 也已在 Python 3.10 和 3.11 上独立通过。
 
 ## 安全边界
 

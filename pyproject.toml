@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "threeyan-evolution-engine"
+name = "case-seed"
 version = "0.1.0a1"
-description = "Review-gated deterministic industrial case evolution reference"
+description = "Turn sealed industrial cases into review-gated synthetic regression fixtures"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}

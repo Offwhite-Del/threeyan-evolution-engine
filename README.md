@@ -1,8 +1,8 @@
-# ThreeYan Evolution Engine
+# CaseSeed
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-[![CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml)
+[![CI](https://github.com/Offwhite-Del/case-seed/actions/workflows/ci.yml/badge.svg)](https://github.com/Offwhite-Del/case-seed/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![MIT License](https://img.shields.io/badge/License-MIT-D6A24A.svg)](LICENSE)
 
@@ -12,10 +12,10 @@
 
 **Seal evidence. Generate bounded candidates. Require human review.**
 
-ThreeYan Evolution Engine V50 is a small deterministic reference implementation
-for turning one sealed, evidence-supported industrial case into reviewable
-hypotheses, observation-only validation plans, red-team findings, missing-
-evidence records, and up to six single-variable synthetic fixtures.
+CaseSeed V50 is a deterministic reference implementation that turns one sealed,
+evidence-supported industrial case into reviewable hypotheses, observation-only
+validation plans, red-team findings, missing-evidence records, and up to six
+single-variable synthetic regression fixtures.
 
 It is not an autonomous control system, a field diagnostic authority, or an
 automatic knowledge-promotion service. Generated artifacts stay explicitly
@@ -81,7 +81,7 @@ The current public commit was manually verified on Python 3.10 and 3.11: all
 75 tests passed, the public-package validator passed, and the shipped synthetic
 case completed a deterministic run with two accepted fixtures, zero rejected
 fixtures, zero duplicates, zero model calls, and zero estimated cost.
-[GitHub CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml)
+[GitHub CI](https://github.com/Offwhite-Del/case-seed/actions/workflows/ci.yml)
 independently passed on Python 3.10 and 3.11.
 
 ## Safety model
