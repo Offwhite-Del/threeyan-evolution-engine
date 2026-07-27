@@ -2,7 +2,15 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
+[![CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![MIT License](https://img.shields.io/badge/License-MIT-D6A24A.svg)](LICENSE)
+
+![A sealed evidence capsule passes through a human review gate into six bounded synthetic paths](docs/assets/repository-cover.jpg)
+
 > **V50 Candidate / Canary** — local, review-only, and not deployed.
+
+**Seal evidence. Generate bounded candidates. Require human review.**
 
 ThreeYan Evolution Engine V50 is a small deterministic reference implementation
 for turning one sealed, evidence-supported industrial case into reviewable
@@ -48,6 +56,12 @@ python -m industrial_v50.cli validate \
   --case examples/industrial_v50/synthetic_case.json
 ```
 
+The checked-in synthetic case returns:
+
+```json
+{"case_id":"SYNTHETIC-DEMO-001","command":"validate","status":"VALID"}
+```
+
 Run one disposable deterministic batch:
 
 ```bash
@@ -63,11 +77,12 @@ A successful manifest reports `COMPLETED`, no more than six fixtures,
 
 ## Verification evidence
 
-The extraction was locally verified on Python 3.11 and 3.12: all 75 tests
-passed, the public-package validator passed, and the shipped synthetic case
-completed a deterministic run with two accepted fixtures, zero rejected
-fixtures, zero duplicates, zero model calls, and zero estimated cost. The CI
-workflow independently targets Python 3.10 and 3.11 when run on GitHub.
+The current public commit was manually verified on Python 3.10 and 3.11: all
+75 tests passed, the public-package validator passed, and the shipped synthetic
+case completed a deterministic run with two accepted fixtures, zero rejected
+fixtures, zero duplicates, zero model calls, and zero estimated cost.
+[GitHub CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml)
+independently passed on Python 3.10 and 3.11.
 
 ## Safety model
 
