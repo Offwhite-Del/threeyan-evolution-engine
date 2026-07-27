@@ -1,0 +1,3 @@
+All people, devices, protocols, and events in this fixture are fictional.
+This material was created from a blank page and is not derived from customer tickets, chats, CRM records, field reports, or real products.
+The fictional Aurora node emits one green marker after receiving the first FableLink pattern in a sealed simulator.

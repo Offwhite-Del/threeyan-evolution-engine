@@ -1,0 +1,74 @@
+# 三衍进化引擎
+
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+> **V50 Candidate / Canary（候选 / 金丝雀）**——仅供本地、需人工审阅、尚未部署。
+
+三衍进化引擎 V50 是一个小型、确定性的参考实现：它把一份已经密封且有证据支持的工业案例，转换成待审阅的假设、只观察不操作的验证计划、红队检查、缺失证据清单，以及最多六个只改变单一变量的合成测试样本。
+
+它不是自动控制系统、现场诊断权威，也不会把生成内容自动写入知识库。所有生成物都明确标记为候选材料，必须由人审阅。
+
+## 仓库包含什么
+
+| 目录 | 作用 |
+|---|---|
+| `industrial_v50/` | 严格数据模型、硬门、确定性生成器、运行器、审阅流程与命令行 |
+| `examples/industrial_v50/` | 完全合成且已密封的演示输入，不含客户或现场数据 |
+| `tests/industrial_v50/` | 安全、存储、答案泄漏、审阅、确定性和公开边界测试 |
+| `scripts/validate_public_package.py` | 检查私有标记、危险路径、意外文件和示例格式 |
+
+运行时代码只使用 Python 标准库。开发和验证需要 **Python 3.10 或更高版本**。
+公开候选不包含 Provider 适配器、API 客户端、网络调用或自动知识晋级路径。
+
+## 安装
+
+可以直接在仓库中运行，也可以安装本地副本：
+
+```bash
+python -m pip install -e .
+threeyan-v50 --help
+```
+
+运行时没有第三方依赖；可编辑安装只用于提供 `threeyan-v50` 命令。
+
+## 快速开始
+
+```bash
+python -m unittest discover -s tests/industrial_v50 -t . -v
+python scripts/validate_public_package.py
+python -m industrial_v50.cli validate \
+  --case examples/industrial_v50/synthetic_case.json
+```
+
+执行一次可丢弃的确定性运行：
+
+```bash
+RUN_ROOT="$(mktemp -d)/industrial-runs"
+python -m industrial_v50.cli run \
+  --case examples/industrial_v50/synthetic_case.json \
+  --output-root "$RUN_ROOT" \
+  --max-items 6
+```
+
+成功时，manifest 应显示 `COMPLETED`、不超过六个 fixture、`model_calls: 0` 与 `estimated_cost_usd: 0.0`。
+
+## 验证证据
+
+本次抽取已在 Python 3.11 和 3.12 上完成本地验证：75 项测试全部通过，公开边界检查通过，仓库自带的合成案例完成了一次确定性运行，得到 2 个已接受 fixture、0 个拒绝、0 个重复、0 次模型调用和 0 预估费用。GitHub CI 配置会在实际运行时独立覆盖 Python 3.10 与 3.11。
+
+## 安全边界
+
+- 输入使用规范化 JSON 的 SHA-256 密封；
+- Fact 必须引用已声明的 Evidence，Unknown 不能被自动改成事实；
+- 每个合成样本只改变一个已声明变量；
+- 给求解者的盲测输入与给审阅者的 Oracle 分开保存；
+- 危险建议、答案泄漏、重复样本和存储越界会失败关闭；
+- 审阅和权重变更采用追加式记录，并要求具名人工确认。
+
+使用自己的脱敏案例前，请先阅读[运行说明](docs/industrial_v50/OPERATIONS.md)和[人工审阅指南](docs/industrial_v50/REVIEW_GUIDE.md)。
+
+## 状态与限制
+
+本仓库是从更大的私有研究代码库中抽取出的公开候选包，只包含有边界的 V50 核心和合成材料。测试通过只能证明公开合同按当前实现工作，不能证明现场正确、生产就绪或诊断准确。
+
+贡献前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)；敏感问题请按 [SECURITY.md](SECURITY.md) 报告。项目使用 [MIT License](LICENSE)。

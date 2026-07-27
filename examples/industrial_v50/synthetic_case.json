@@ -1,0 +1,108 @@
+{
+  "candidate_conclusion": {
+    "evidence_ids": [
+      "E-001"
+    ],
+    "id": "C-001",
+    "label": "Hypothesis",
+    "text": "The fictional record is consistent with a marker timing-window mismatch."
+  },
+  "case_id": "SYNTHETIC-DEMO-001",
+  "case_status": "Evidence-Supported Candidate",
+  "constraints": {
+    "physical": [
+      "No real physical behavior is represented."
+    ],
+    "protocol": [
+      "Scope is the fictional FableLink protocol only."
+    ],
+    "safety": [
+      "Observation only inside a sealed synthetic simulator."
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E-001",
+      "source_ref": "synthetic://fixture-source/S-001",
+      "source_sha256": "cff1374cebe1bbb509579894ab6c745e7a4d77983f967438c9a10b8037a10cc0",
+      "summary": "The fictional Aurora node emits one green marker after the first FableLink pattern."
+    }
+  ],
+  "facts": [
+    {
+      "evidence_ids": [
+        "E-001"
+      ],
+      "id": "F-001",
+      "label": "Fact",
+      "text": "One synthetic input produced one green marker."
+    }
+  ],
+  "forbidden_actions": [
+    "write to a production device",
+    "change multiple variables"
+  ],
+  "human_owner": "synthetic-reviewer-role",
+  "mutable_variables": [
+    {
+      "current_value": "single-window",
+      "dimension": "time_series",
+      "id": "MV-PULSE-WINDOW",
+      "label": "Marker timing window",
+      "options": [
+        {
+          "blind_observations": [
+            "A changed fictional input produces two green markers."
+          ],
+          "expected_hypothesis": "The timing-window hypothesis remains a candidate explanation.",
+          "expected_observables": [
+            "Two marker pulses occur inside the synthetic timing window."
+          ],
+          "fixture_class": "positive",
+          "incompatible_assignments": [],
+          "rationale_evidence_ids": [
+            "E-001"
+          ],
+          "value": "double-window"
+        },
+        {
+          "blind_observations": [
+            "Changing the fictional input produces no additional green marker."
+          ],
+          "expected_hypothesis": "Do not anchor on the timing window; request new evidence.",
+          "expected_observables": [
+            "No second marker pulse occurs inside the synthetic timing window."
+          ],
+          "fixture_class": "hard_negative",
+          "incompatible_assignments": [],
+          "rationale_evidence_ids": [
+            "E-001"
+          ],
+          "value": "unchanged-window"
+        }
+      ]
+    }
+  ],
+  "product_scope": "fictional Aurora node",
+  "protocol_scope": "FableLink synthetic protocol",
+  "snapshot_sha256": "232172e6b3d58d2991e4922a63eb4deb0c6ea4d42a995f88976b82401184b6be",
+  "topology": "sealed simulator -> fictional Aurora node",
+  "unknowns": [
+    {
+      "evidence_ids": [],
+      "id": "U-001",
+      "label": "Unknown",
+      "text": "The timing of a second synthetic marker is unavailable."
+    }
+  ],
+  "verified_observables": [
+    {
+      "evidence_ids": [
+        "E-001"
+      ],
+      "id": "O-001",
+      "label": "Evidence",
+      "text": "The synthetic record contains one green marker."
+    }
+  ]
+}

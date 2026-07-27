@@ -1,0 +1,10 @@
+{
+  "current_track": "v50",
+  "versions": {
+    "v50": {
+      "status": "candidate_canary",
+      "deployed": false,
+      "stable": false
+    }
+  }
+}
