@@ -14,3 +14,6 @@
   implementation status, reproducible audit scripts and public evidence
   manifest, disclosed public-canary blindness contamination, corrected the
   immutable asset model, and reduced the first proposed compiler slice.
+- Clarified that “canary” means a deliberately small, pre-adoption boundary
+  test rather than a production-ready release, and tightened the first-screen
+  product description around the implemented deterministic safety kernel.

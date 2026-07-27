@@ -4,6 +4,10 @@
 > root-cause clues, and fix are now public. This case is no longer eligible for
 > a future blinded product-gain experiment.
 
+“Canary” is used in its engineering sense: a deliberately small first case that
+should reveal workflow failures before broader use. Passing it proves only that
+this narrow path works under the recorded conditions.
+
 ## Candidate
 
 The first candidate is the public SWE-bench Lite development instance

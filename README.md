@@ -18,10 +18,14 @@
 | **Proposed only** | General Evidence-to-Eval compiler, CLI, and adapters |
 | **Experiment not run** | Product-gain A/B, external adoption, and generated-asset CI integration |
 
-ThreeYan Evolution Engine V50 is a small deterministic reference implementation
-for turning one sealed, evidence-supported industrial case into reviewable
-hypotheses, observation-only validation plans, red-team findings, missing-
-evidence records, and up to six single-variable synthetic fixtures.
+Here **canary** means a deliberately small, low-risk implementation used to
+expose failures before broader adoption. It means “test this boundary first,”
+not “production-ready.”
+
+ThreeYan Evolution Engine V50 is a deterministic safety kernel for turning one
+sealed, evidence-supported industrial case into bounded, review-only test
+candidates: hypotheses, observation-only validation plans, red-team findings,
+missing-evidence records, and up to six single-variable synthetic fixtures.
 
 It is not an autonomous control system, a field diagnostic authority, or an
 automatic knowledge-promotion service. Generated artifacts stay explicitly
