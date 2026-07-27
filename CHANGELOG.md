@@ -7,3 +7,6 @@
 - Removed the optional provider adapter from the first public candidate.
 - Added public-package validation, bilingual documentation, and Python 3.10/3.11 CI.
 - Preserved the `Candidate / Canary`, human-review, and zero-model-call defaults.
+- Documented the V2–V50 lineage, legacy-asset audit, Evidence-to-Eval product
+  hypothesis, proposed general architecture, and first external OSS canary
+  preflight without claiming product gain.

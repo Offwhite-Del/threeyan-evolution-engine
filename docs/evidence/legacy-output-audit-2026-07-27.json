@@ -1,0 +1,44 @@
+{
+  "audit_date": "2026-07-27",
+  "status": "completed_read_only",
+  "source_class": "retired_legacy_host_aggregate",
+  "raw_files_in_public_package": false,
+  "population": {
+    "path_pattern": "o_*.md",
+    "files": 178922
+  },
+  "sample": {
+    "files": 10000,
+    "method": "lexicographically_sort_paths_then_select_evenly_spaced_indices",
+    "unreadable_files": 0
+  },
+  "normalization": {
+    "version": "structural-v1",
+    "steps": [
+      "lowercase",
+      "replace_timestamps",
+      "replace_long_hexadecimal_values",
+      "replace_numeric_literals",
+      "collapse_whitespace"
+    ],
+    "semantic_quality_judge": false
+  },
+  "results": {
+    "exact_sha256_variants": 10000,
+    "normalized_sha256_variants": 46,
+    "exact_duplicate_share": 0.0,
+    "normalized_duplicate_share": 0.9954,
+    "size_bytes": {
+      "min": 174,
+      "median": 428,
+      "p95": 528,
+      "max": 534
+    }
+  },
+  "interpretation": "The sample shows strong structural redundancy after numeric and timestamp normalization.",
+  "limitations": [
+    "The sample is deterministic but is not a full semantic review of every file.",
+    "Structural duplication does not prove that every legacy artifact is useless.",
+    "The aggregate is not authorization to delete the cold archive."
+  ]
+}

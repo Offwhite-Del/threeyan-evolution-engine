@@ -35,6 +35,24 @@ require **Python 3.10 或更高版本** (Python 3.10 or newer).
 The public candidate contains no provider adapter, API client, network call, or
 automatic knowledge-promotion path.
 
+## Research direction
+
+The legacy project ran many generations, but generation count and internal
+fitness did not prove developer value. The proposed general direction is now
+**Evidence-to-Eval**: turn a real, reproducible AI/agent failure into a blind,
+executable, human-reviewed regression asset for an existing CI or evaluation
+system.
+
+This direction is not implemented by the current V50 package and does not
+restart the retired autonomous runtime. Read the evidence and stop lines before
+interpreting it as a roadmap:
+
+- [Project lineage](docs/HISTORY.md)
+- [Legacy asset audit](docs/LEGACY-AUDIT.md)
+- [Product direction and competitive boundary](docs/PRODUCT.md)
+- [Proposed v0.2 architecture](docs/ARCHITECTURE-v0.2.md)
+- [External OSS canary preflight](docs/CANARY-REPORT.md)
+
 ## Installation
 
 Clone the repository and run it directly, or install the local checkout:

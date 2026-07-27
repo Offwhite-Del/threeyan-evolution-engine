@@ -11,6 +11,13 @@ README.zh-CN.md
 SECURITY.md
 THIRD_PARTY.md
 VERSION.json
+docs/ARCHITECTURE-v0.2.md
+docs/CANARY-REPORT.md
+docs/HISTORY.md
+docs/LEGACY-AUDIT.md
+docs/PRODUCT.md
+docs/evidence/canary-preflight-2026-07-27.json
+docs/evidence/legacy-output-audit-2026-07-27.json
 docs/industrial_v50/OPERATIONS.md
 docs/industrial_v50/REVIEW_GUIDE.md
 docs/assets/repository-cover.jpg

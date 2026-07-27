@@ -1,0 +1,42 @@
+{
+  "audit_date": "2026-07-27",
+  "status": "candidate_reproduction_passed_product_gain_unproven",
+  "dataset": {
+    "repository": "princeton-nlp/SWE-bench_Lite",
+    "config": "default",
+    "split": "dev",
+    "instance_id": "marshmallow-code__marshmallow-1359",
+    "canonical_row_sha256": "9da5ef6064682ee5b7efb24f71f8d1336d50364baea1019bc4f76537c4f059fc"
+  },
+  "upstream": {
+    "repository": "marshmallow-code/marshmallow",
+    "issue": 1357,
+    "base_commit": "b40a0f4e33823e6d0f341f7e8684e359a99060d1",
+    "base_tree": "56ab4168ce6d8c0cc990e6c2ae4f4c605ef2c6ef",
+    "fix_commit": "f7e8062c5855818fe70786ef46cbfcf8a1d7c365",
+    "fix_tree": "d830d251097cd6fc1467c325e23b7b170e68081d",
+    "fix_is_direct_child_of_base": true,
+    "base_fields_sha256": "e6e21feffd02ece1ca6fe7503cf930a347368ae44a58a743feb0ece583d412c4",
+    "fixed_fields_sha256": "7b47fcc5d17fb08f2e7c4179789d49c20edbee926ffe040fba7bff877b46ca88"
+  },
+  "runtime": {
+    "python": "3.11"
+  },
+  "pre_fix": {
+    "expected_failure": true,
+    "exit_code": 23,
+    "exception_type": "AttributeError",
+    "message": "'List' object has no attribute 'opts'"
+  },
+  "post_fix": {
+    "exit_code": 0,
+    "list_nested_datetime_inherits_iso8601": true,
+    "tuple_nested_datetime_inherits_iso8601": true
+  },
+  "claims_not_proven": [
+    "The proposed compiler reduces authoring time.",
+    "The proposed compiler improves semantic correctness.",
+    "The workflow generalizes to other repositories.",
+    "An external maintainer will accept the exported asset."
+  ]
+}
