@@ -13,6 +13,7 @@ THIRD_PARTY.md
 VERSION.json
 docs/industrial_v50/OPERATIONS.md
 docs/industrial_v50/REVIEW_GUIDE.md
+docs/assets/repository-cover.jpg
 examples/industrial_v50/source_note.txt
 examples/industrial_v50/synthetic_case.json
 industrial_v50/README.md

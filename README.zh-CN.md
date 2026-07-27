@@ -2,7 +2,15 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
+[![CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![MIT License](https://img.shields.io/badge/License-MIT-D6A24A.svg)](LICENSE)
+
+![密封证据经过人工审阅门，分成六条受控的合成测试路径](docs/assets/repository-cover.jpg)
+
 > **V50 Candidate / Canary（候选 / 金丝雀）**——仅供本地、需人工审阅、尚未部署。
+
+**密封证据，生成有边界的候选材料，并把最终决定留给人。**
 
 三衍进化引擎 V50 是一个小型、确定性的参考实现：它把一份已经密封且有证据支持的工业案例，转换成待审阅的假设、只观察不操作的验证计划、红队检查、缺失证据清单，以及最多六个只改变单一变量的合成测试样本。
 
@@ -40,6 +48,12 @@ python -m industrial_v50.cli validate \
   --case examples/industrial_v50/synthetic_case.json
 ```
 
+仓库自带的合成案例会返回：
+
+```json
+{"case_id":"SYNTHETIC-DEMO-001","command":"validate","status":"VALID"}
+```
+
 执行一次可丢弃的确定性运行：
 
 ```bash
@@ -54,7 +68,7 @@ python -m industrial_v50.cli run \
 
 ## 验证证据
 
-本次抽取已在 Python 3.11 和 3.12 上完成本地验证：75 项测试全部通过，公开边界检查通过，仓库自带的合成案例完成了一次确定性运行，得到 2 个已接受 fixture、0 个拒绝、0 个重复、0 次模型调用和 0 预估费用。GitHub CI 配置会在实际运行时独立覆盖 Python 3.10 与 3.11。
+当前公开提交已在 Python 3.10 和 3.11 上完成手动验证：75 项测试全部通过，公开边界检查通过，仓库自带的合成案例完成了一次确定性运行，得到 2 个已接受 fixture、0 个拒绝、0 个重复、0 次模型调用和 0 预估费用。[GitHub CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml) 也已在 Python 3.10 和 3.11 上独立通过。
 
 ## 安全边界
 
