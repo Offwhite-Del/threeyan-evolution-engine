@@ -1,8 +1,8 @@
-# ThreeYan Evolution Engine
+# CaseSeed
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-[![CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml)
+[![CI](https://github.com/Offwhite-Del/case-seed/actions/workflows/ci.yml/badge.svg)](https://github.com/Offwhite-Del/case-seed/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![MIT License](https://img.shields.io/badge/License-MIT-D6A24A.svg)](LICENSE)
 
@@ -22,7 +22,7 @@ Here **canary** means a deliberately small, low-risk implementation used to
 expose failures before broader adoption. It means “test this boundary first,”
 not “production-ready.”
 
-ThreeYan Evolution Engine V50 is a deterministic safety kernel for turning one
+CaseSeed V50 is a deterministic safety kernel for turning one
 sealed, evidence-supported industrial case into bounded, review-only test
 candidates: hypotheses, observation-only validation plans, red-team findings,
 missing-evidence records, and up to six single-variable synthetic fixtures.
@@ -110,7 +110,7 @@ The local release candidate was verified on Python 3.10 and 3.11: all 75 tests
 passed, the public-package validator passed, and the shipped synthetic case
 completed a deterministic run with two accepted fixtures, zero rejected
 fixtures, zero duplicates, zero model calls, and zero estimated cost. Treat the
-[GitHub CI status](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml)
+[GitHub CI status](https://github.com/Offwhite-Del/case-seed/actions/workflows/ci.yml)
 for the exact uploaded commit as the independent remote result; the default-
 branch badge may still describe an older commit while a review branch is new.
 

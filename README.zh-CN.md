@@ -1,8 +1,8 @@
-# 三衍进化引擎
+# CaseSeed
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-[![CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml)
+[![CI](https://github.com/Offwhite-Del/case-seed/actions/workflows/ci.yml/badge.svg)](https://github.com/Offwhite-Del/case-seed/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![MIT License](https://img.shields.io/badge/License-MIT-D6A24A.svg)](LICENSE)
 
@@ -20,7 +20,7 @@
 
 这里的 **Canary（金丝雀）** 指故意缩小范围、降低风险的先行实现：先用它暴露问题，再决定是否扩大使用。它表达的是“先验证这条边界”，不是“已经生产就绪”。
 
-三衍进化引擎 V50 是一个确定性的安全内核：它把一份已经密封且有证据支持的工业案例，转换成有边界、只供审阅的测试候选，包括假设、只观察不操作的验证计划、红队检查、缺失证据清单，以及最多六个只改变单一变量的合成测试样本。
+CaseSeed V50 是一个确定性的安全内核：输入一份已经密封且有证据支持的工业案例，输出有边界、只供审阅的测试候选，包括假设、只观察不操作的验证计划、红队检查、缺失证据清单，以及最多六个只改变单一变量的合成回归样本。
 
 它不是自动控制系统、现场诊断权威，也不会把生成内容自动写入知识库。所有生成物都明确标记为候选材料，必须由人审阅。
 
@@ -88,7 +88,7 @@ python -m industrial_v50.cli run \
 
 ## 验证证据
 
-本地 release candidate 已在 Python 3.10 和 3.11 上完成验证：75 项测试全部通过，公开边界检查通过，仓库自带的合成案例完成了一次确定性运行，得到 2 个已接受 fixture、0 个拒绝、0 个重复、0 次模型调用和 0 预估费用。独立远程结果应以准确上传提交对应的 [GitHub CI](https://github.com/Offwhite-Del/threeyan-evolution-engine/actions/workflows/ci.yml) 为准；新审查分支刚上传时，默认分支 badge 可能仍代表旧提交。
+本地 release candidate 已在 Python 3.10 和 3.11 上完成验证：75 项测试全部通过，公开边界检查通过，仓库自带的合成案例完成了一次确定性运行，得到 2 个已接受 fixture、0 个拒绝、0 个重复、0 次模型调用和 0 预估费用。独立远程结果应以准确上传提交对应的 [GitHub CI](https://github.com/Offwhite-Del/case-seed/actions/workflows/ci.yml) 为准；新审查分支刚上传时，默认分支 badge 可能仍代表旧提交。
 
 ## 安全边界
 

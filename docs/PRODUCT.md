@@ -9,8 +9,9 @@ Evidence-to-Eval compiles a real, reproducible AI or agent failure into a
 versioned, blind, executable, and human-reviewed regression asset that can run
 in an existing CI or evaluation system.
 
-The historical project name may remain **ThreeYan Evolution Engine**, but the
-public capability should not be described as an agent that evolves itself.
+The public project is named **CaseSeed**. The capability must be described as
+turning sealed cases into review-gated regression candidates, not as an agent
+that evolves itself.
 
 ## Target user
 
